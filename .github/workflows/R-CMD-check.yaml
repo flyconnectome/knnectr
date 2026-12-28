@@ -21,7 +21,8 @@ jobs:
       matrix:
         config:
           - {os: macos-latest,   r: 'release',  rust: 'stable'}
-          - {os: windows-latest, r: 'release',  rust: 'stable'}
+          # later versions of Rust do not work with Rtools45, see tools/config.R
+          - {os: windows-latest, r: 'release',  rust: '1.100.1'}
           - {os: ubuntu-latest,  r: 'release',  rust: 'stable'}
           # the oldest version of Rust given in DESCRIPTION
           - {os: ubuntu-latest,  r: 'oldrel-1', rust: '1.88.0'}

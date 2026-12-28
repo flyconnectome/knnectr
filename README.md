@@ -63,13 +63,15 @@ As for macOS, with a C compiler such as `gcc` in place of step 1.
 ### Windows
 
 Install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) and
-[rustup](https://rustup.rs), then add the version of Rust that works with R:
+[rustup](https://rustup.rs), then choose the version of Rust that works with R:
 
 ``` sh
-rustup target add x86_64-pc-windows-gnu
+rustup toolchain install 1.100.1 --target x86_64-pc-windows-gnu
+rustup default 1.100.1
 ```
 
-Then install knnectr as in step 3 above.
+Then install knnectr as in step 3 above. Rust 1.101 and later do not work with
+Rtools45, as they [need a newer linker](https://github.com/rust-lang/rust/issues/168217).
 
 ## Example
 
