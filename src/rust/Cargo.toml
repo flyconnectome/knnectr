@@ -1,0 +1,26 @@
+[package]
+name = 'knnectr'
+publish = false
+version = '0.1.0'
+edition = '2021'
+rust-version = '1.88'
+license = 'GPL-3.0-or-later'
+
+[lib]
+crate-type = [ 'rlib', 'staticlib' ]
+name = 'knnectr'
+
+[[bin]]
+name = 'document'
+path = 'document.rs'
+
+[dependencies]
+extendr-api = '0.9'
+# Pinned to a release: the core crate is not on crates.io and makes no promise of
+# a stable interface. Run the tests before moving to a newer tag.
+knnect = { git = 'https://github.com/flyconnectome/knnect', tag = 'v0.1.0' }
+rayon = '1.10'
+
+[profile.release]
+lto = true
+codegen-units = 1
