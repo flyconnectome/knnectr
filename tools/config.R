@@ -73,6 +73,25 @@ cfg <- if (is_debug) "debug" else "release"
 # read in the Makevars.in file checking
 is_windows <- .Platform[["OS.type"]] == "windows"
 
+# From version 1.101, Rust for x86_64-pc-windows-gnu needs binutils 2.44 or later.
+# With the 2.43.1 of Rtools45, the package builds and loads, but every call into Rust
+# then crashes R: https://github.com/rust-lang/rust/issues/168217
+if (is_windows && utils::compareVersion(current_rust_version, "1.101") >= 0) {
+  ld_version <- tryCatch(
+    extract_semver(system2("ld", "--version", stdout = TRUE)[1]),
+    error = function(e) NA
+  )
+  if (!is.na(ld_version) && utils::compareVersion(ld_version, "2.44") < 0) {
+    stop(
+      "\nRust ", current_rust_version, " does not work with the linker of your ",
+      "version of Rtools (binutils ", ld_version, ").\n",
+      "Please use Rust 1.100.1 instead:\n",
+      "  rustup toolchain install 1.100.1 --target x86_64-pc-windows-gnu\n",
+      "  rustup default 1.100.1"
+    )
+  }
+}
+
 # if windows we replace in the Makevars.win.in
 mv_fp <- ifelse(
   is_windows,
