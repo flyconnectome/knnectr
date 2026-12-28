@@ -54,6 +54,14 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      # Installing the dependencies also installs stable Rust and makes it the default,
+      # because of SystemRequirements in DESCRIPTION
+      - name: Use the version of Rust to be tested
+        shell: bash
+        run: |
+          echo "RUSTUP_TOOLCHAIN=${{ matrix.config.rust }}" >> "$GITHUB_ENV"
+          RUSTUP_TOOLCHAIN=${{ matrix.config.rust }} rustc --version
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           args: 'c("--no-manual", "--as-cran")'
