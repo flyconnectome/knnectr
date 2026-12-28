@@ -1,0 +1,33 @@
+Package: knnectr
+Title: Neighbours, Layouts and Dendrograms for Large Sparse Tables
+Version: 0.0.0.9000
+Authors@R: 
+    c(person("Gregory", "Jefferis", , "jefferis@gmail.com", role = c("aut", "cre"),
+             comment = c(ORCID = "0000-0002-0587-9355")),
+      person("Philipp", "Schlegel", role = c("ctb", "cph"),
+             comment = c("author of the knnect Rust library", ORCID = "0000-0002-5633-1314")))
+Description: Finds exact nearest neighbours between the columns of large sparse
+    tables, such as the connectivity of all neurons in a connectome, and turns
+    them into dendrograms and two-dimensional layouts (UMAP). The distances
+    between all pairs of neurons are never held in memory. An interface to the
+    'knnect' Rust library <https://github.com/flyconnectome/knnect>.
+License: GPL (>= 3)
+URL: https://github.com/flyconnectome/knnectr
+BugReports: https://github.com/flyconnectome/knnectr/issues
+Encoding: UTF-8
+Language: en-GB
+Config/rextendr/version: 0.5.0
+SystemRequirements: Cargo (Rust's package manager), rustc >= 1.88.0, xz
+Depends: 
+    R (>= 4.2)
+Imports: 
+    Matrix (>= 1.5-3),
+    methods
+Suggests: 
+    coconat,
+    testthat (>= 3.0.0),
+    uwot
+Remotes: 
+    natverse/coconat
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
